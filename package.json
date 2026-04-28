@@ -1,0 +1,31 @@
+{
+  "name": "zhangwan-ui-skill",
+  "version": "1.0.0",
+  "description": "zhangwan-ui 通用 B 端 UI 设计系统 Cursor Skill —— Vue 3 + TypeScript + Element Plus",
+  "keywords": [
+    "cursor",
+    "skill",
+    "vue3",
+    "element-plus",
+    "ui",
+    "b端",
+    "design-system"
+  ],
+  "author": "",
+  "license": "MIT",
+  "bin": {
+    "zhangwan-ui-skill": "./bin/install.js"
+  },
+  "files": [
+    "bin",
+    "SKILL.md",
+    "assets"
+  ],
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": ""
+  }
+}
