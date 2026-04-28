@@ -10,20 +10,23 @@ const SKILL_NAME = 'zhangwan-ui'
 function getInstallDir() {
   const home = os.homedir()
 
+  // Claude Code skills 目录（最高优先级）
+  if (fs.existsSync(path.join(home, '.claude'))) {
+    return path.join(home, '.claude', 'skills', SKILL_NAME)
+  }
+
   // Cursor skills 目录
-  const cursorSkillsDir = path.join(home, '.cursor', 'skills-cursor')
   if (fs.existsSync(path.join(home, '.cursor'))) {
-    return path.join(cursorSkillsDir, SKILL_NAME)
+    return path.join(home, '.cursor', 'skills-cursor', SKILL_NAME)
   }
 
   // Codex / 通用 agents skills 目录
-  const codexSkillsDir = path.join(home, '.codex', 'skills')
   if (fs.existsSync(path.join(home, '.codex'))) {
-    return path.join(codexSkillsDir, SKILL_NAME)
+    return path.join(home, '.codex', 'skills', SKILL_NAME)
   }
 
-  // 兜底：放到 ~/.agents/skills/
-  return path.join(home, '.agents', 'skills', SKILL_NAME)
+  // 兜底：放到 ~/.claude/skills/（强制创建）
+  return path.join(home, '.claude', 'skills', SKILL_NAME)
 }
 
 function copyDir(src, dest) {
@@ -65,7 +68,7 @@ function main() {
 
   console.log(`\n🎉 安装成功！`)
   console.log(`   Skill 已就绪：${installDir}`)
-  console.log(`   在 Cursor 中输入 @${SKILL_NAME} 即可使用。\n`)
+  console.log(`   在 Claude Code 中输入 @${SKILL_NAME} 即可使用。\n`)
 }
 
 main()
